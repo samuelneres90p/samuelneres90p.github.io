@@ -265,11 +265,10 @@ body:not(.com-abas) .painel + .painel { margin-top: 48px; }
 
 @media (max-width: 900px) { .cartao-titulo, .cartao-chamada { font-size: 12px; left: 14px; bottom: 12px; } .cartao-tag { top: 10px; left: 10px; font-size: 10px; } .cartao-num { top: 10px; right: 12px; font-size: 12px; } }
 
-/* "Fale comigo": letras em onda + brilho que passa a cada 5 s */
-.botao-fale { position: relative; overflow: hidden; isolation: isolate; gap: 0; }
-.botao-fale span { display: inline-block; animation: fale-onda 5s var(--suave-in) infinite; animation-delay: calc(var(--i) * 45ms); }
-.botao-fale::after { content: ""; position: absolute; inset: -2px; z-index: 1; pointer-events: none;
-  background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.75) 48%, rgba(255,255,255,.75) 52%, transparent 70%);
+/* "Fale comigo": brilho que passa a cada 5 s (o texto fica por cima do brilho) */
+.botao-fale { position: relative; overflow: hidden; isolation: isolate; }
+.botao-fale span { position: relative; z-index: 2; }
+.botao-fale::before { content: ""; position: absolute; inset: -2px; z-index: 1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.9) 48%, rgba(255,255,255,.9) 52%, transparent 70%);
   transform: translateX(-120%); animation: fale-brilho 5s ease-in-out infinite; }
-@keyframes fale-onda { 0%, 8%, 100% { transform: translateY(0); } 3% { transform: translateY(-4px); } 6% { transform: translateY(1px); } }
-@keyframes fale-brilho { 0% { transform: translateX(-120%); } 14% { transform: translateX(120%); } 100% { transform: translateX(120%); } }
+@keyframes fale-brilho { 0% { transform: translateX(-120%); } 16% { transform: translateX(120%); } 100% { transform: translateX(120%); } }
