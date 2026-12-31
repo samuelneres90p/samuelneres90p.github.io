@@ -272,3 +272,13 @@ body:not(.com-abas) .painel + .painel { margin-top: 48px; }
   background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.9) 48%, rgba(255,255,255,.9) 52%, transparent 70%);
   transform: translateX(-120%); animation: fale-brilho 5s ease-in-out infinite; }
 @keyframes fale-brilho { 0% { transform: translateX(-120%); } 16% { transform: translateX(120%); } 100% { transform: translateX(120%); } }
+
+/* Destaque de crédito (ex.: "Freela - Kaptar Multimídia") */
+.destaque { position: absolute; left: 14px; bottom: 14px; z-index: 1; font-size: 12px; font-weight: 800; letter-spacing: .04em; padding: 6px 12px; border-radius: 999px;
+  background: rgba(1,13,38,.72); color: #A0D3F2; border: 1px solid rgba(160,211,242,.55); backdrop-filter: blur(6px); }
+.cartao-destaque { display: table; margin-bottom: 8px; font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: none; padding: 4px 10px; border-radius: 999px;
+  background: rgba(1,13,38,.7); color: #A0D3F2; border: 1px solid rgba(160,211,242,.5); }
+.destaque-projeto { display: inline-block; margin: 0 0 20px 10px; padding: 6px 16px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: .08em;
+  color: #A0D3F2; border: 1.5px solid #A0D3F2; background: rgba(160,211,242,.08); }
+.tema-claro .destaque-projeto { color: var(--acento); border-color: var(--acento); background: transparent; }
+@media (max-width: 900px) { .cartao-destaque { font-size: 9px; padding: 3px 8px; margin-bottom: 5px; } .destaque-projeto { margin-left: 0; display: table; margin: 0 auto 20px; } }
