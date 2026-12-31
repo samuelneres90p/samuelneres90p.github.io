@@ -93,7 +93,7 @@ img { display: block; max-width: 100%; }
 .assinatura.esq { left: 9%; } .assinatura.dir { right: 9%; }
 
 .titulo-bloco { position: relative; width: min(1180px, 92vw); display: grid; place-items: center; }
-.titulo { position: relative; z-index: 2; font-family: var(--display); font-weight: 700; font-size: clamp(30px, 8vw, 128px); line-height: .9; letter-spacing: -.03em; white-space: nowrap; }
+.titulo { position: relative; z-index: 2; font-family: var(--display); font-weight: 700; font-size: clamp(44px, 10.4vw, 168px); line-height: .9; letter-spacing: -.03em; white-space: nowrap; }
 .titulo span { display: inline-block; }
 .bloco-vermelho { position: absolute; z-index: 1; left: 50%; top: 50%; width: 16%; height: 290%; background: var(--acento); translate: -50% -50%; }
 .contorno { position: absolute; left: 0; width: 100%; height: auto; z-index: 3; overflow: visible; pointer-events: none; }
@@ -264,3 +264,12 @@ body:not(.com-abas) .painel + .painel { margin-top: 48px; }
 .anos-txt { font-size: 15px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; line-height: 1.4; }
 
 @media (max-width: 900px) { .cartao-titulo, .cartao-chamada { font-size: 12px; left: 14px; bottom: 12px; } .cartao-tag { top: 10px; left: 10px; font-size: 10px; } .cartao-num { top: 10px; right: 12px; font-size: 12px; } }
+
+/* "Fale comigo": letras em onda + brilho que passa a cada 5 s */
+.botao-fale { position: relative; overflow: hidden; isolation: isolate; gap: 0; }
+.botao-fale span { display: inline-block; animation: fale-onda 5s var(--suave-in) infinite; animation-delay: calc(var(--i) * 45ms); }
+.botao-fale::after { content: ""; position: absolute; inset: -2px; z-index: 1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.75) 48%, rgba(255,255,255,.75) 52%, transparent 70%);
+  transform: translateX(-120%); animation: fale-brilho 5s ease-in-out infinite; }
+@keyframes fale-onda { 0%, 8%, 100% { transform: translateY(0); } 3% { transform: translateY(-4px); } 6% { transform: translateY(1px); } }
+@keyframes fale-brilho { 0% { transform: translateX(-120%); } 14% { transform: translateX(120%); } 100% { transform: translateX(120%); } }
